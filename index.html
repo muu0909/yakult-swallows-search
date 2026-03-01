@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="東京ヤクルトスワローズ 選手検索（背番号/名前）。00と0、024などゼロ埋め背番号を正確に扱います。" />
+  <title>ヤクルトスワローズ 選手検索（背番号/名前）</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1 class="title">ヤクルトスワローズ 選手検索</h1>
+      <p class="subtitle">背番号（例: <code>00</code> / <code>0</code> / <code>024</code>）、または選手名を入力すると、クリック不要で内容を表示します。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search">
+      <label class="label" for="q">検索</label>
+      <div class="searchRow">
+        <input id="q" class="input" inputmode="search" autocomplete="off" placeholder="背番号 or 選手名（全角/半角OK）" />
+        <button id="clear" class="btn" type="button" aria-label="クリア">クリア</button>
+      </div>
+      <div class="hint">
+        <span class="pill">ゼロ埋め厳密</span>
+        <span class="pill">全角/半角対応</span>
+        <span class="pill">入力で即表示</span>
+      </div>
+      <p id="status" class="status" aria-live="polite">データ読込中…</p>
+    </section>
+
+    <section class="results">
+      <h2 class="sectionTitle">検索結果</h2>
+      <div id="exactResults" class="cards"></div>
+
+      <div class="divider"></div>
+
+      <h2 class="sectionTitle">候補（同じ数字だが表記が異なる背番号）</h2>
+      <p class="sectionNote">例：<code>24</code> を入力した場合、<code>024</code> などが候補として表示されます（自動で置換はしません）。</p>
+      <div id="candidateResults" class="cards"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="small">
+        ※このページは静的サイト（ブラウザ内検索）です。ネットワークが不安定でも軽く動作します。
+      </p>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

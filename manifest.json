@@ -1,0 +1,10 @@
+{
+  "name": "ヤクルトスワローズ 選手検索",
+  "short_name": "Swallows検索",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "description": "背番号（ゼロ埋め厳密）または選手名で検索し、クリック不要で情報を表示します。",
+  "icons": []
+}
